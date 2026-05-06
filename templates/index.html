@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Titanic Survival Predictor</title>
+
+    <!-- CSS Link -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Titanic Survival Predictor</h1>
+
+        <form action="/predict" method="POST">
+
+            <!-- Pclass -->
+            <label>Pclass</label>
+
+            <select name="Pclass" required>
+                <option value="1">1 - First Class</option>
+                <option value="2">2 - Second Class</option>
+                <option value="3">3 - Third Class</option>
+            </select>
+
+            <!-- Sex -->
+            <label>Sex</label>
+
+            <select name="Sex" required>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+
+            <!-- Age -->
+            <label>Age</label>
+
+            <input
+                type="number"
+                name="Age"
+                min="0"
+                max="80"
+                step="1"
+                placeholder="Enter Age"
+                required
+            >
+
+            <!-- SibSp -->
+            <label>SibSp</label>
+
+            <input
+                type="number"
+                name="SibSp"
+                min="0"
+                max="8"
+                step="1"
+                placeholder="No. of siblings/spouse"
+                required
+            >
+
+            <!-- Parch -->
+            <label>Parch</label>
+
+            <input
+                type="number"
+                name="Parch"
+                min="0"
+                max="6"
+                step="1"
+                placeholder="No. of parents/children"
+                required
+            >
+
+            <!-- Fare -->
+            <label>Fare</label>
+
+            <input
+                type="number"
+                name="Fare"
+                min="0"
+                max="600"
+                step="0.01"
+                placeholder="Ticket Fare"
+                required
+            >
+
+            <!-- Embarked -->
+            <label>Embarked</label>
+
+            <select name="Embarked" required>
+                <option value="S">Southampton</option>
+                <option value="C">Cherbourg</option>
+                <option value="Q">Queenstown</option>
+            </select>
+
+            <button type="submit">
+                Predict Survival
+            </button>
+
+        </form>
+
+        {% if prediction %}
+
+            <div class="result">
+                {{ prediction }}
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

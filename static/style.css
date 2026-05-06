@@ -1,0 +1,194 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0f172a,
+            #1e3a8a,
+            #2563eb
+        );
+
+    padding:30px;
+}
+
+.container{
+
+    width:450px;
+
+    padding:35px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,0.2);
+
+    border-radius:25px;
+
+    box-shadow:
+        0 8px 32px rgba(0,0,0,0.4);
+
+    color:white;
+
+    animation:fadeIn 0.7s ease;
+}
+
+.container h1{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+    font-size:2.3rem;
+
+    color:white;
+
+    letter-spacing:1px;
+}
+
+form{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+}
+
+label{
+
+    font-size:15px;
+
+    font-weight:600;
+
+    margin-bottom:5px;
+
+    color:#f8fafc;
+}
+
+input,
+select{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,0.12);
+
+    color:white;
+
+    font-size:15px;
+
+    transition:0.3s;
+}
+
+input::placeholder{
+    color:#cbd5e1;
+}
+
+input:focus,
+select:focus{
+
+    background:rgba(255,255,255,0.2);
+
+    box-shadow:
+        0 0 0 3px rgba(59,130,246,0.5);
+
+    transform:scale(1.01);
+}
+
+select option{
+    color:black;
+}
+
+button{
+
+    margin-top:10px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #3b82f6,
+            #06b6d4
+        );
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+button:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.35);
+}
+
+button:active{
+    transform:scale(0.98);
+}
+
+.result{
+
+    margin-top:25px;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    background:rgba(255,255,255,0.1);
+
+    color:#facc15;
+
+    animation:fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
